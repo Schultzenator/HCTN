@@ -1,3 +1,11 @@
+# Archived review result — Zetaris Demo Challenge (2026-10-29)
+
+Archived 2026-11-24 from the repository root. This is a historical record of one review of the
+`open-agent-hackathon-2026/` lane; it is not a statement about the current state of the
+repository. Original text follows unchanged, preserved from commit `b14c6bb`.
+
+---
+
 RESULT: PASS
 LANE: Zetaris Demo Challenge — Opportunity Radar
 PR: NONE
