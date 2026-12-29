@@ -8,6 +8,7 @@
  *   node --experimental-strip-types src/cli.ts streak
  */
 import { readFileSync, writeFileSync, existsSync, appendFileSync } from 'node:fs';
+import { pathToFileURL } from 'node:url';
 import { parseBacklog, serializeBacklog, findTask } from './backlog.ts';
 import { buildPlan, renderPlan } from './planner.ts';
 import { providerByName } from './providers.ts';
@@ -24,7 +25,7 @@ function usage(): never {
   process.exit(0);
 }
 
-function parseArgs(argv: string[]): { cmd: string; positional: string[]; opts: Record<string, string> } {
+export function parseArgs(argv: string[]): { cmd: string; positional: string[]; opts: Record<string, string> } {
   const positional: string[] = [];
   const opts: Record<string, string> = {};
   let cmd = '';
@@ -44,6 +45,7 @@ function parseArgs(argv: string[]): { cmd: string; positional: string[]; opts: R
     } else {
       if (cmd === '') cmd = a;
       else positional.push(a);
+      i += 1;
     }
   }
   return { cmd, positional, opts };
@@ -110,7 +112,10 @@ async function main(): Promise<number> {
   usage();
 }
 
-main().then((code) => process.exit(code)).catch((err) => {
-  console.error(String(err));
-  process.exit(1);
-});
+const isMain = process.argv[1] !== undefined && import.meta.url === pathToFileURL(process.argv[1]).href;
+if (isMain) {
+  main().then((code) => process.exit(code)).catch((err) => {
+    console.error(String(err));
+    process.exit(1);
+  });
+}
