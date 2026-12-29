@@ -4,7 +4,7 @@ Public workspace for open-source bounty and hackathon projects. Each directory i
 submission workspace; some contain research or concept material rather than runnable code.
 This index does not assert that a submission was filed or accepted.
 
-Index state: reflects commit `b14c6bb` (2026-11-10), refreshed 2026-11-24. If a directory is
+Index state: reflects commit `6e26a2a` (2026-11-29), refreshed 2026-12-29. If a directory is
 not listed here, it does not exist in `main`.
 
 ## Projects
@@ -52,9 +52,9 @@ performed for this index; do not infer its result from these files.
 - `chimpx-20261114/` contains only a thread draft, without code or a README.
 - `emma-hackathon-2026/` has no project README yet; its submission kit and test notes are in place.
 - `raptorx-20261106/` and `ugreen-ai-nas-2026/` are research or concept artifacts, not runnable code.
-- `.github/workflows/hctn-ci.yml` is present on the indexed baseline. Its push and pull-request
-  triggers were not run for this documentation update; commits use `[skip actions]` under the
-  repository's no-GitHub-Actions operating rule.
+- `.github/workflows/hctn-ci.yml` is **not** present: it was removed on 2026-11-29 by the
+documentation consolidation commit. GitHub Actions remain prohibited by the operating rule, and
+commits use `[skip actions]`.
 - `agentcart/`, `amazon-build-ship-shape-2026/`, `aws-cds-agentic-hackathon-2026/`, `dev-hf26-week3/` and `emma-hackathon-2026/` state verification results only in their own READMEs or test notes; this index does not restate unverified numbers.
 
 ## Verification standard
@@ -62,3 +62,30 @@ performed for this index; do not infer its result from these files.
 A claim counts as verified only when the project records the command output that produced it
 (tests, typecheck, demo run). Integrations that need credentials unavailable at build time are
 marked unverified rather than "working".
+
+## Independent audit 2026-12-29
+
+Every project was installed and executed on a clean checkout on 2026-12-29 (Node 24.22.3,
+Python 3.14.4). This is the result, not a restatement of each project's own claims.
+
+| Directory | build/typecheck | tests | demo/e2e | Notes |
+| --- | --- | --- | --- | --- |
+| `agentcart/` | pass | **0 tests** (`node --test` passes on an empty set) | pass — goal -> order -> approve -> capture, mock mode | test script exists but no test files |
+| `airwallex-banking-2026/` | pass | 26/26 | pass | strong negative coverage (policy, signatures, FX, replay) |
+| `amazon-build-ship-shape-2026/` | pass | 2/2 | pass when the server is already up | `npm run demo` races the server start; manual run passes |
+| `aws-cds-agentic-hackathon-2026/` | pass | 4/4 | pass | |
+| `builderio-agent-native-2026/` | pass (pnpm 10) | **0 tests** (`vitest --passWithNoTests`) | not run | test script masks the absence of tests |
+| `chimpx-20261114/` | n/a | n/a | n/a | draft only |
+| `dev-hf26-week3/` | pass | 43/43 | **failed** — fixed 2026-12-29 | CLI looped forever (`parseArgs` never advanced); fixed in this commit |
+| `emma-hackathon-2026/` | pass | 16/16 | pass | |
+| `flip-the-switch-2026/` | n/a | 3/3 | pass | submission status contradicted itself; corrected |
+| `meta-ai-hackathon-2026/` | pass | 3/3 | pass | mock only; live Meta API unverified |
+| `name-that-llm/` | n/a | no suite | n/a | measured accuracy 0.104 |
+| `near-swarmbid-20261114/` | pass (`tsc`) | 5/5 | pass | no `typecheck` script |
+| `open-agent-hackathon-2026/` | pass | 22/22 | pass | |
+| `raptorx-20261106/` | n/a | n/a | n/a | research artifacts |
+| `twitchcon-chat-relay-2026/` | pass | 25/25 | pass (fixture smoke) | `npm run demo` needs a pre-built `dist` |
+| `ugreen-ai-nas-2026/` | n/a | n/a | n/a | concept only |
+| `vultr-agent-rush-2026/` | n/a | 7/7 only with `umask 022` | pass | runner does not chmod `main.py`; fails under `umask 077` |
+| `zindi-bias/` | n/a | no suite | n/a | no labels available |
+

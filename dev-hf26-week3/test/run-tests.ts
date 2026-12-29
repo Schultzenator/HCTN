@@ -155,6 +155,30 @@ assertEq('streak empty', computeStreak([], '2026-10-22'), 0);
 assertEq('streak duplicates ignored',
   computeStreak(['2026-10-22', '2026-10-22', '2026-10-21'], '2026-10-22'), 2);
 
+// ---------- CLI argument parsing ----------
+// Regression: parseArgs looped forever (RangeError: Invalid array length)
+// when a positional argument was not the first one, because the plain
+// positional branch never advanced the index. Every `npm run demo` call
+// (plan <backlog.md> --provider mock --budget 120) crashed.
+{
+  const { parseArgs } = await import('../src/cli.ts');
+  assertEq('parseArgs plan with options', parseArgs(['plan', 'examples/backlog.md', '--provider', 'mock', '--budget', '120']), {
+    cmd: 'plan',
+    positional: ['examples/backlog.md'],
+    opts: { provider: 'mock', budget: '120' },
+  });
+  assertEq('parseArgs done', parseArgs(['done', 'examples/backlog.md', 't3']), {
+    cmd: 'done',
+    positional: ['examples/backlog.md', 't3'],
+    opts: {},
+  });
+  assertEq('parseArgs flag without value', parseArgs(['streak', '--log']), {
+    cmd: 'streak',
+    positional: [],
+    opts: { log: 'true' },
+  });
+}
+
 // ---------- report ----------
 console.log(`Tests: ${passed} passed, ${failures.length} failed`);
 if (failures.length > 0) {

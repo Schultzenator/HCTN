@@ -1,7 +1,7 @@
 # HCTN — repository work state
 
-Updated: 2026-11-24 (repository index refresh).
-Baseline commit: `b14c6bb02cff92c1b853699baf7268151dff28a4` (2026-11-10).
+Updated: 2026-12-29 (audit pass: verified against `main`).
+Baseline commit: `6e26a2aa13278c4f27e9ae6a5b1b40b8e035a09f` (2026-11-29).
 
 ## What this file is
 
@@ -32,7 +32,8 @@ credentials or accounts are recorded as unverified, never as working.
 - `zindi-bias`: no real cross-validation is possible because the organizer publishes no labels; only submission-format validation was performed.
 - `name-that-llm`: measured attribution quality is low (accuracy ≈ 0.104); the number is reported as measured, not as a success.
 - `vultr-agent-rush-2026`: its README describes a deployable VM design, but its project WORK-STATE lists deployment as remaining work; no deployment is claimed here.
-- `.github/workflows/hctn-ci.yml` is present on the baseline and targets `amazon-build-ship-shape-2026`. Its push and pull-request triggers were not run for this documentation update; commits use `[skip actions]` under the repository's no-GitHub-Actions operating rule.
+- `.github/workflows/hctn-ci.yml` is **not** present: it was removed by the 2026-11-29 consolidation
+  commit. GitHub Actions remain prohibited by the operating rule; commits use `[skip actions]`.
 
 ## History
 
